@@ -56,6 +56,7 @@ import removebgLogo from './assets/work_logo/remove_bg.png';
 import dsaLearningImg from './assets/dsa_learning.jpg';
 import dsaVisualizerImg from './assets/dsa_visualizer.png';
 import servdImg from './assets/servd.jpg';
+import salesforceAcademyImg from './assets/salesforce_academy.jpg';
 import { FcCdLogo } from 'react-icons/fc';
 
 
@@ -234,6 +235,16 @@ export const SkillsInfo = [
       tags: ["React JS", "AI Vision", "Recipe Generator", "Tailwind CSS"],
       webapp: "https://dish-servd.vercel.app/",
       github: "https://github.com/vishal880c/dish-servd",
+    },
+    {
+      id: 5,
+      title: "Salesforce Academy",
+      description:
+        "A comprehensive Salesforce learning workspace covering Admin, Apex, SOQL/SOSL, Flows, LWC, PD1 Prep, interactive labs & playground, AI Tutor in English/Hinglish, and Google Sign-In progress tracking.",
+      image: salesforceAcademyImg,
+      tags: ["React JS", "Salesforce", "Apex & LWC", "AI Tutor", "Tailwind CSS"],
+      webapp: "https://salesforce-academy.ai.studio",
+      github: "https://github.com/vishal880c/salesforce-academy",
     },
     
     {
