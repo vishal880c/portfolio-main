@@ -1,8 +1,10 @@
 import React, { useEffect } from "react";
 
+
 export default function Gallery() {
   const images = [
-   
+    "/vk1.jpg",
+
   ];
 
   useEffect(() => {

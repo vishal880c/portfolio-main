@@ -53,6 +53,9 @@ import webverLogo from './assets/work_logo/web_dig.png';
 import cmLogo from './assets/work_logo/cm.png';
 import imagesearchLogo from './assets/work_logo/image_search.png';
 import removebgLogo from './assets/work_logo/remove_bg.png';
+import dsaLearningImg from './assets/dsa_learning.jpg';
+import dsaVisualizerImg from './assets/dsa_visualizer.png';
+import servdImg from './assets/servd.jpg';
 import { FcCdLogo } from 'react-icons/fc';
 
 
@@ -202,6 +205,36 @@ export const SkillsInfo = [
   ];
   
   export const projects = [
+    {
+      id: 1,
+      title: "DSA Learning Hub",
+      description:
+        "An interactive full-stack DSA & Placement Prep platform featuring 24 theory guides, Big-O tables, Java/C++/Python/JS full courses, 1,600+ topic-wise MCQs, coding practice terminal, AI Chatbot, and Google Sign-In with cloud progress sync.",
+      image: dsaLearningImg,
+      tags: ["React JS", "DSA", "AI Chatbot", "Google Auth", "Tailwind CSS"],
+      webapp: "https://dsa-learning-1.ai.studio",
+      github: "https://github.com/vishal880c/DSA-visualizer",
+    },
+    {
+      id: 3,
+      title: "DSA Visualizer",
+      description:
+        "A 3D interactive DSA Visualizer featuring 3D DSA labs, 2,500+ practice questions, Code Playground, AI Mock Interviews, PeerUp+ Communication Hub, and Google Sign-In with cloud progress sync.",
+      image: dsaVisualizerImg,
+      tags: ["React JS", "3D Labs", "DSA", "AI Mock Interview", "Tailwind CSS"],
+      webapp: "https://dsa-visualizer-23.ai.studio",
+      github: "https://github.com/vishal880c/DSA-Visualizer-887",
+    },
+    {
+      id: 4,
+      title: "Servd - AI Culinary Studio",
+      description:
+        "An AI-powered culinary studio that detects real ingredients from food or fridge photos, builds custom recipes from leftovers, and estimates grocery costs in Indian Rupees.",
+      image: servdImg,
+      tags: ["React JS", "AI Vision", "Recipe Generator", "Tailwind CSS"],
+      webapp: "https://dish-servd.vercel.app/",
+      github: "https://github.com/vishal880c/dish-servd",
+    },
     
     {
       id: 2,
@@ -213,16 +246,7 @@ export const SkillsInfo = [
       webapp: "https://movie-recommendation-app-jet.vercel.app/",
     },
     
-    {
-      id: 5,
-      title: "Webverse Digital",
-      description:
-        "The official website for Webverse Digital, a creative digital marketing agency. Built using HTML, CSS, and JavaScript, it features visually appealing animations and a clean design to showcase the agency's services.",
-      image: webverLogo,
-      tags: ["HTML", "CSS", "JavaScript", "Framer Motion"],
-      webapp: "https://webversedigital.com/",
-    },
-    
+
     {
       id: 7,
       title: "Image Search App",
@@ -231,14 +255,5 @@ export const SkillsInfo = [
       image: imagesearchLogo,
       tags: ["React JS", "API", "Search Feature", "CSS", "Javascript"],
       webapp: "https://imagsearch.netlify.app/",
-    },
-    {
-      id: 8,
-      title: "Image Background Remover",
-      description:
-        "An efficient background removal app built with React.js and API integration. Users can upload any image, remove the background, and download the transparent version for further use.",
-      image: removebgLogo,
-      tags: ["React JS", "API", "Image Processing", "HTML", "CSS", "Javascript"],
-      webapp: "https://removeyourbg.netlify.app/",
     },
   ];  
