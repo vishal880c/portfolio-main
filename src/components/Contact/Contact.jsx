@@ -28,24 +28,29 @@ const Contact = () => {
     const subject = formData.get("subject")?.toString().trim();
     const message = formData.get("message")?.toString().trim();
 
-    const payload = {
-      name: senderName,
-      email: senderEmail,
-      _replyto: senderEmail,
-      _subject: subject || `New Portfolio Message from ${senderName}`,
-      _template: "table",
-      _captcha: "false",
-      message,
-    };
+    const submitData = new FormData();
+    submitData.append("name", senderName);
+    submitData.append("email", senderEmail);
+    submitData.append("_replyto", senderEmail);
+    submitData.append(
+      "_subject",
+      subject || `New Portfolio Message from ${senderName}`
+    );
+    submitData.append("_template", "table");
+    submitData.append("_captcha", "false");
+    submitData.append("message", message);
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
 
     try {
-      const res = await fetch("https://formsubmit.co/ajax/vishalkr3r@gmail.com", {
+      const res = await fetch("https://formsubmit.co/ajax/5c9e555e9839853bc0bb62ef38208f7f", {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify(payload),
+        body: submitData,
+        signal: controller.signal,
       });
 
       const data = await res.json().catch(() => ({}));
@@ -65,8 +70,11 @@ const Contact = () => {
       });
     } catch (error) {
       console.error("Error sending message:", error);
+      const isTimeout = error.name === "AbortError";
       toast.error(
-        error.message || "Failed to send message. Please email directly.",
+        isTimeout
+          ? "Request timed out. Please email vishalkr3r@gmail.com directly."
+          : error.message || "Failed to send message. Please email directly.",
         {
           position: "top-right",
           autoClose: 5000,
@@ -74,6 +82,7 @@ const Contact = () => {
         }
       );
     } finally {
+      clearTimeout(timeoutId);
       setIsSending(false);
     }
   };

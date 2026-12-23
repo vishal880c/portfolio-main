@@ -35,6 +35,16 @@ body {
   overflow-x: hidden;
 }
 
+/* Keep browser autofill dark */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: #f4f7fb;
+  -webkit-box-shadow: 0 0 0px 1000px #0f1620 inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 /* Sleek Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
