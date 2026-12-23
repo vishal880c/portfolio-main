@@ -191,8 +191,8 @@ export const SkillsInfo = [
       school: "CD fort public school begusarai bihar",
       date: "Apr 2022 - March 2024",
       grade: "63.5%",
-      desc: "I completed my class 12 education from CD fort public school begusarai bihar, under the CBSE board, where I studied Physics, Chemistry, and Mathematics (PCM) with Computer Science.",
-      degree: "CBSE(XII) - PCM with Computer Science",
+      desc: "I completed my class 12 education from CD fort public school begusarai bihar, under the CBSE board, where I studied Physics, Chemistry, and Mathematics (PCM), along with programming languages like Python.",
+      degree: "CBSE(XII) - PCM",
     },
     {
       id: 3,
@@ -200,7 +200,7 @@ export const SkillsInfo = [
       school: "CD fort public school begusarai bihar",
       date: "Apr 2020 - March 2021",
       grade: "80.5%",
-      desc: "I completed my class 10 education from CD fort public school begusarai bihar, under the CBSE board, where I studied Science with Computer.",
+      desc: "I completed my class 10 education from CD fort public school begusarai bihar, under the CBSE board, where I studied Science and Basic Computer.",
       degree: "CBSE(X), Science with Computer Application",
     },
   ];
