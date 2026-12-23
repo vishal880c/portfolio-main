@@ -1,164 +1,180 @@
-import React from "react";
+import React, { useState } from "react";
 import Reveal from "../Reveal";
-import { FiBriefcase, FiCode, FiAward } from "react-icons/fi";
-import { FaGraduationCap } from "react-icons/fa";
+import { FiTerminal, FiCopy, FiCheck, FiCode, FiAward, FiCpu } from "react-icons/fi";
 
 const WhoAmI = () => {
+  const [activeTab, setActiveTab] = useState("profile.js");
+  const [copied, setCopied] = useState(false);
+
+  const tabs = {
+    "profile.js": [
+      { key: "name", val: '"Vishal Kumar"' },
+      { key: "degree", val: '"B.Tech CSE (Class of 2028)"' },
+      { key: "college", val: '"Technocrats Institute of Technology, Bhopal"' },
+      { key: "role", val: '"Full-Stack MERN Developer"' },
+      { key: "problemSolving", val: '"500+ Questions Solved on CodeChef"' },
+      { key: "status", val: '["SDE Internships", "Full-Stack Roles"]' },
+    ],
+    "stack.json": [
+      { key: '"frontend"', val: '["React.js", "Next.js", "Tailwind CSS"]' },
+      { key: '"backend"', val: '["Node.js", "Express.js", "REST APIs"]' },
+      { key: '"database"', val: '["MongoDB", "MySQL", "PostgreSQL"]' },
+      { key: '"languages"', val: '["Java", "Python", "JavaScript"]' },
+    ],
+    "journey.md": [
+      { key: "01", val: "Designing clean, animated React interfaces" },
+      { key: "02", val: "Shipping full-stack apps with AI integrations" },
+      { key: "03", val: "Practicing Java & DSA daily (500+ CodeChef)" },
+    ],
+  };
+
+  const handleCopy = () => {
+    const text = tabs[activeTab].map((r) => `${r.key}: ${r.val}`).join("\n");
+    navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
+
   return (
     <section
       id="who-am-i"
-      className="py-20 px-[6vw] lg:px-[12vw] font-sans"
+      className="py-24 px-[6vw] lg:px-[10vw]"
     >
-      {/* Section Header */}
-      <Reveal direction="up" className="text-center mb-14">
-        <h2 className="text-4xl sm:text-5xl font-extrabold text-white">
+      {/* Editorial Section Header */}
+      <Reveal direction="up" className="mb-12">
+        <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.25em] text-emerald-400 mb-3">
+          <span>01</span>
+          <span className="h-px w-10 bg-emerald-400/50" />
+          <span>About Me</span>
+        </div>
+        <h2 className="font-display text-3xl sm:text-5xl font-bold text-white">
           Who am{" "}
-          <span className="bg-gradient-to-r from-sky-400 via-indigo-400 to-pink-400 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-emerald-400 to-amber-400 bg-clip-text text-transparent">
             I?
           </span>
         </h2>
-        <p className="text-slate-400 mt-3 text-sm sm:text-base max-w-xl mx-auto">
-          A curious developer turning ideas into responsive, full-stack web
-          experiences.
-        </p>
       </Reveal>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Column: Bio + 2 Education Mini-Cards */}
-        <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
-          <Reveal direction="up" delay={100}>
-            <div className="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
-              <p>
-                I&apos;m{" "}
-                <span className="font-semibold text-pink-400">
-                  Vishal Kumar
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        {/* Left: Interactive Code Terminal */}
+        <Reveal direction="up" delay={80} className="lg:col-span-7">
+          <div className="h-full rounded-2xl overflow-hidden border border-white/10 bg-[#0a0f16]/95 shadow-[0_24px_60px_rgba(0,0,0,0.55)] flex flex-col">
+            {/* Window Header */}
+            <div className="flex items-center justify-between px-4 py-3 bg-[#0f1620] border-b border-white/[0.08]">
+              <div className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-rose-500/90" />
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-400/90" />
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/90" />
+                <span className="ml-3 text-[11px] font-mono text-slate-400 flex items-center gap-1.5">
+                  <FiTerminal className="text-emerald-400" />
+                  vishal.dev — ~/about
                 </span>
-                , a{" "}
-                <span className="font-semibold text-white">
-                  Computer Science Engineering undergraduate (Class of 2028)
-                </span>{" "}
-                and Full-Stack Developer specializing in React.js, JavaScript
-                (ES6+), HTML5, and CSS3, with foundational proficiency in SQL,
-                Java, and Python.
-              </p>
-              <p>
-                Seeking a Software Development / Full-Stack Internship or Junior
-                Developer role to build scalable web applications and grow as a
-                full-stack engineer. I enjoy building clean UI systems with
-                Tailwind CSS, Context API, and React while expanding into
-                Node.js, Express.js, and MongoDB.
-              </p>
-            </div>
-          </Reveal>
+              </div>
 
-          {/* 2 Education Mini-Cards */}
-          <Reveal direction="up" delay={200}>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <div className="glass-card rounded-2xl p-5 shadow-[0_8px_30px_rgba(0,0,0,0.3)] hover:border-sky-400/40 transition-all">
-                <div className="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center mb-3">
-                  <FaGraduationCap size={18} />
-                </div>
-                <div className="text-xs text-slate-400 font-medium">
-                  2024 – 2028
-                </div>
-                <h4 className="text-sm font-bold text-white mt-1">
-                  B.Tech in Computer Science Engineering
-                </h4>
-                <p className="text-xs text-slate-400 mt-0.5">
-                  Technocrats Institute Of Technology, Bhopal
-                </p>
-                <div className="flex items-center justify-between text-[11px] mt-3 pt-2 border-t border-white/10">
-                  <span className="text-pink-400 font-semibold">
-                    Class of 2028
+              <button
+                onClick={handleCopy}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-emerald-500/15 border border-white/[0.08] text-[11px] font-mono text-slate-300 transition-colors"
+              >
+                {copied ? (
+                  <>
+                    <FiCheck className="text-emerald-400" />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <FiCopy />
+                    <span>Copy</span>
+                  </>
+                )}
+              </button>
+            </div>
+
+            {/* File Tabs */}
+            <div className="flex border-b border-white/[0.07] bg-[#070b11] px-2 pt-2 gap-1 overflow-x-auto">
+              {Object.keys(tabs).map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => setActiveTab(tab)}
+                  className={`px-4 py-2 text-xs font-mono rounded-t-lg transition-all ${
+                    activeTab === tab
+                      ? "bg-[#0a0f16] text-emerald-300 border-t-2 border-emerald-400 font-semibold"
+                      : "text-slate-500 hover:text-slate-300"
+                  }`}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
+
+            {/* Syntax-Highlighted Rows */}
+            <div
+              key={activeTab}
+              className="p-6 font-mono text-xs sm:text-sm space-y-2.5 flex-1 animate-tab-fade"
+            >
+              <div className="text-slate-500">
+                {activeTab === "profile.js"
+                  ? "const vishal = {"
+                  : activeTab === "stack.json"
+                  ? "{"
+                  : "// highlights"}
+              </div>
+              {tabs[activeTab].map((row, idx) => (
+                <div key={idx} className="flex flex-wrap gap-x-2 pl-4">
+                  <span className="text-slate-600 select-none w-5 text-right mr-2">
+                    {idx + 2}
                   </span>
-                  <span className="text-slate-400">DSA, OOP, OS, DBMS</span>
+                  <span className="text-emerald-400">{row.key}:</span>
+                  <span className="text-amber-300 break-words">{row.val},</span>
                 </div>
-              </div>
-
-              <div className="glass-card rounded-2xl p-5 shadow-[0_8px_30px_rgba(0,0,0,0.3)] hover:border-pink-400/40 transition-all">
-                <div className="w-9 h-9 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center mb-3">
-                  <FiCode size={18} />
-                </div>
-                <div className="text-xs text-slate-400 font-medium">2024</div>
-                <h4 className="text-sm font-bold text-white mt-1">
-                  Higher Secondary (12th)
-                </h4>
-                <p className="text-xs text-slate-400 mt-0.5">
-                  CD Fort Public School, Begusarai
-                </p>
-                <div className="flex items-center justify-between text-[11px] mt-3 pt-2 border-t border-white/10">
-                  <span className="text-pink-400 font-semibold">CBSE</span>
-                  <span className="text-slate-400">PCM</span>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-
-        {/* Right Column: My Developer Journey Card */}
-        <Reveal direction="up" delay={180} className="lg:col-span-5">
-          <div className="relative glass-card rounded-3xl p-6 sm:p-8 shadow-[0_12px_40px_rgba(0,0,0,0.4)] overflow-hidden">
-            {/* Soft corner aurora accent */}
-            <div className="pointer-events-none absolute -top-10 -right-10 w-36 h-36 rounded-full bg-sky-500/15 blur-2xl" />
-
-            <div className="relative flex items-center justify-between mb-5">
-              <div className="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center">
-                <FiBriefcase size={18} />
-              </div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-semibold">
-                <FiAward />
-                <span>500+ CodeChef</span>
-              </div>
-            </div>
-
-            <h3 className="text-xl font-bold text-white mb-2">
-              My Developer Journey
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6">
-              From mastering responsive frontend interfaces to shipping
-              full-stack MERN applications with AI insights and practicing DSA
-              daily.
-            </p>
-
-            <div className="space-y-5">
-              <div className="flex items-start gap-3">
-                <span className="w-2.5 h-2.5 rounded-full bg-sky-400 mt-1.5 shrink-0" />
-                <div>
-                  <h4 className="text-sm font-bold text-white">
-                    Frontend Engineering Specialty
-                  </h4>
-                  <p className="text-xs text-slate-400 mt-0.5">
-                    React.js • JavaScript (ES6+) • Tailwind CSS • Context API
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <span className="w-2.5 h-2.5 rounded-full bg-pink-400 mt-1.5 shrink-0" />
-                <div>
-                  <h4 className="text-sm font-bold text-white">
-                    Expanding into Full-Stack Backend
-                  </h4>
-                  <p className="text-xs text-slate-400 mt-0.5">
-                    Node.js • Express.js • MongoDB • REST APIs • SQL
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <span className="w-2.5 h-2.5 rounded-full bg-indigo-400 mt-1.5 shrink-0" />
-                <div>
-                  <h4 className="text-sm font-bold text-white">
-                    DSA &amp; Core CS Foundations
-                  </h4>
-                  <p className="text-xs text-slate-400 mt-0.5">
-                    Java DSA (500+ CodeChef) • Python • OOP • OS • DBMS
-                  </p>
-                </div>
+              ))}
+              <div className="text-slate-500">
+                {activeTab === "journey.md" ? "// keep building." : "};"}
               </div>
             </div>
           </div>
         </Reveal>
+
+        {/* Right: 3 Compact Highlight Cards */}
+        <div className="lg:col-span-5 flex flex-col justify-between gap-4">
+          {[
+            {
+              icon: <FiCode size={18} />,
+              color: "text-emerald-400 bg-emerald-500/15 border-emerald-400/25",
+              title: "UI Engineering",
+              text: "Responsive, animated, and accessible React + Tailwind interfaces with crisp attention to detail.",
+            },
+            {
+              icon: <FiCpu size={18} />,
+              color: "text-teal-300 bg-teal-500/15 border-teal-400/25",
+              title: "Full-Stack Architecture",
+              text: "Building REST APIs, auth flows, and AI-powered features across Node, Express, and MongoDB.",
+            },
+            {
+              icon: <FiAward size={18} />,
+              color: "text-amber-300 bg-amber-500/15 border-amber-400/25",
+              title: "500+ CodeChef Solved",
+              text: "Consistent problem solver strengthening Data Structures & Algorithms in Java and Python.",
+            },
+          ].map((card, idx) => (
+            <Reveal key={card.title} direction="left" delay={120 + idx * 90}>
+              <div className="glass-card glass-card-hover rounded-2xl p-5 flex items-start gap-4 h-full">
+                <div
+                  className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 ${card.color}`}
+                >
+                  {card.icon}
+                </div>
+                <div>
+                  <h3 className="font-display text-base font-bold text-white">
+                    {card.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
+                    {card.text}
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
