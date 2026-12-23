@@ -23,58 +23,36 @@ const Contact = () => {
     setIsSent(false);
 
     const formData = new FormData(form.current);
-    const senderName = formData.get("user_name")?.toString().trim();
-    const senderEmail = formData.get("user_email")?.toString().trim();
-    const subject = formData.get("subject")?.toString().trim();
-    const message = formData.get("message")?.toString().trim();
-
-    const submitData = new FormData();
-    submitData.append("name", senderName);
-    submitData.append("email", senderEmail);
-    submitData.append("_replyto", senderEmail);
-    submitData.append(
-      "_subject",
-      subject || `New Portfolio Message from ${senderName}`
-    );
-    submitData.append("_template", "table");
-    submitData.append("_captcha", "false");
-    submitData.append("message", message);
-
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 10000);
+    const body = new URLSearchParams({
+      "form-name": "contact",
+      name: formData.get("name")?.toString().trim() || "",
+      email: formData.get("email")?.toString().trim() || "",
+      subject: formData.get("subject")?.toString().trim() || "",
+      message: formData.get("message")?.toString().trim() || "",
+    }).toString();
 
     try {
-      const res = await fetch("https://formsubmit.co/ajax/5c9e555e9839853bc0bb62ef38208f7f", {
+      const res = await fetch("/", {
         method: "POST",
-        headers: {
-          Accept: "application/json",
-        },
-        body: submitData,
-        signal: controller.signal,
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body,
       });
 
-      const data = await res.json().catch(() => ({}));
-
-      if (!res.ok || data.success === "false" || data.success === false) {
-        throw new Error(
-          data.message || "Failed to send message. Please try again."
-        );
+      if (!res.ok) {
+        throw new Error("Failed to send message. Please try again.");
       }
 
       setIsSent(true);
       form.current.reset();
-      toast.success("Message sent to Vishal's email! ✅", {
+      toast.success("Message sent successfully! ✅", {
         position: "top-right",
         autoClose: 4000,
         theme: "dark",
       });
     } catch (error) {
       console.error("Error sending message:", error);
-      const isTimeout = error.name === "AbortError";
       toast.error(
-        isTimeout
-          ? "Request timed out. Please email vishalkr3r@gmail.com directly."
-          : error.message || "Failed to send message. Please email directly.",
+        error.message || "Failed to send message. Please email directly.",
         {
           position: "top-right",
           autoClose: 5000,
@@ -82,16 +60,12 @@ const Contact = () => {
         }
       );
     } finally {
-      clearTimeout(timeoutId);
       setIsSending(false);
     }
   };
 
   return (
-    <section
-      id="contact"
-      className="py-24 px-[6vw] lg:px-[10vw]"
-    >
+    <section id="contact" className="py-24 px-[6vw] lg:px-[10vw]">
       <ToastContainer />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -173,20 +147,25 @@ const Contact = () => {
 
             <form
               ref={form}
+              name="contact"
+              method="POST"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
               onSubmit={sendEmail}
               className="flex flex-col space-y-4"
             >
+              <input type="hidden" name="form-name" value="contact" />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <input
                   type="text"
-                  name="user_name"
+                  name="name"
                   placeholder="Your Name"
                   required
                   className="w-full p-3.5 rounded-xl bg-white/[0.04] text-white placeholder-slate-500 border border-white/10 focus:outline-none focus:border-emerald-400 focus:bg-white/[0.07] transition-all text-sm"
                 />
                 <input
                   type="email"
-                  name="user_email"
+                  name="email"
                   placeholder="Your Email"
                   required
                   className="w-full p-3.5 rounded-xl bg-white/[0.04] text-white placeholder-slate-500 border border-white/10 focus:outline-none focus:border-emerald-400 focus:bg-white/[0.07] transition-all text-sm"
