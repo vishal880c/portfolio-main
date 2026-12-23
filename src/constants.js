@@ -57,6 +57,7 @@ import dsaLearningImg from './assets/dsa_learning.jpg';
 import dsaVisualizerImg from './assets/dsa_visualizer.png';
 import servdImg from './assets/servd.jpg';
 import salesforceAcademyImg from './assets/salesforce_academy.jpg';
+import exploreWorldImg from './assets/explore_world.jpg';
 import { FcCdLogo } from 'react-icons/fc';
 
 
@@ -243,6 +244,16 @@ export const SkillsInfo = [
       tags: ["React JS", "Salesforce", "Apex & LWC", "AI Tutor", "Tailwind CSS"],
       webapp: "https://salesforce-academy.ai.studio",
       github: "https://github.com/vishal880c/salesforce-academy",
+    },
+    {
+      id: 6,
+      title: "Explore World",
+      description:
+        "An interactive global discovery platform to explore 250+ countries, authentic cuisines, traditions, colorful festivals, and landmarks with full English & Hindi support, voice search, world facts, and an AI guide.",
+      image: exploreWorldImg,
+      tags: ["React JS", "Bilingual (EN/HI)", "Voice Search", "AI Guide", "Tailwind CSS"],
+      webapp: "https://explore-world-eta.vercel.app/",
+      github: "https://github.com/vishal880c/explore-world",
     },
     
     {

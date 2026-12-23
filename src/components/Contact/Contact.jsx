@@ -8,6 +8,7 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 const Contact = () => {
   const form = useRef();
   const [isSent, setIsSent] = useState(false);
+  const [isSending, setIsSending] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = () => {
@@ -16,47 +17,65 @@ const Contact = () => {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const sendEmail = (e) => {
+  const sendEmail = async (e) => {
     e.preventDefault();
+    setIsSending(true);
+    setIsSent(false);
 
     const formData = new FormData(form.current);
+    const senderName = formData.get("user_name")?.toString().trim();
+    const senderEmail = formData.get("user_email")?.toString().trim();
+    const subject = formData.get("subject")?.toString().trim();
+    const message = formData.get("message")?.toString().trim();
+
     const payload = {
-      name: formData.get("user_name"),
-      email: formData.get("user_email"),
-      _subject: formData.get("subject"),
-      message: formData.get("message"),
+      name: senderName,
+      email: senderEmail,
+      _replyto: senderEmail,
+      _subject: subject || `New Portfolio Message from ${senderName}`,
+      _template: "table",
       _captcha: "false",
+      message,
     };
 
-    // Optimistic UI: instant feedback & form reset
-    setIsSent(true);
-    form.current.reset();
-    toast.success("Message sent successfully! ✅", {
-      position: "top-right",
-      autoClose: 3000,
-      theme: "dark",
-    });
-
-    fetch("https://formsubmit.co/ajax/6c9e556e9839853bc0bb62ef38209f7f", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify(payload),
-      keepalive: true,
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error("Failed to send");
-      })
-      .catch((error) => {
-        console.error("Error sending message:", error);
-        toast.error("Failed to send message. Please try again.", {
-          position: "top-right",
-          autoClose: 3000,
-          theme: "dark",
-        });
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/vishalkr3r@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
       });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok || data.success === "false" || data.success === false) {
+        throw new Error(
+          data.message || "Failed to send message. Please try again."
+        );
+      }
+
+      setIsSent(true);
+      form.current.reset();
+      toast.success("Message sent to Vishal's email! ✅", {
+        position: "top-right",
+        autoClose: 4000,
+        theme: "dark",
+      });
+    } catch (error) {
+      console.error("Error sending message:", error);
+      toast.error(
+        error.message || "Failed to send message. Please email directly.",
+        {
+          position: "top-right",
+          autoClose: 5000,
+          theme: "dark",
+        }
+      );
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -87,19 +106,22 @@ const Contact = () => {
 
           {/* Direct Email Copy Card */}
           <div className="mt-8 glass-card rounded-2xl p-4 flex items-center justify-between gap-3 border border-white/10">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/25 text-emerald-300 flex items-center justify-center shrink-0">
+            <a
+              href="mailto:vishalkr3r@gmail.com"
+              className="flex items-center gap-3 min-w-0 flex-1 group"
+            >
+              <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/25 text-emerald-300 flex items-center justify-center shrink-0 group-hover:bg-emerald-500/25 transition-colors">
                 <FiMail size={18} />
               </div>
               <div className="min-w-0">
                 <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
                   Direct Email
                 </div>
-                <div className="text-sm font-medium text-white truncate">
+                <div className="text-sm font-medium text-white group-hover:text-emerald-300 transition-colors truncate">
                   vishalkr3r@gmail.com
                 </div>
               </div>
-            </div>
+            </a>
             <button
               onClick={handleCopyEmail}
               aria-label="Copy email"
@@ -178,9 +200,16 @@ const Contact = () => {
 
               <button
                 type="submit"
-                className="btn-shimmer group w-full flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 py-3.5 text-[#06080b] font-bold rounded-xl shadow-[0_0_24px_rgba(16,185,129,0.3)] transition-all duration-300 hover:-translate-y-0.5 text-sm"
+                disabled={isSending}
+                className="btn-shimmer group w-full flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 py-3.5 text-[#06080b] font-bold rounded-xl shadow-[0_0_24px_rgba(16,185,129,0.3)] transition-all duration-300 hover:-translate-y-0.5 text-sm disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0"
               >
-                <span>{isSent ? "Message Sent!" : "Send Message"}</span>
+                <span>
+                  {isSending
+                    ? "Sending..."
+                    : isSent
+                    ? "Message Sent!"
+                    : "Send Message"}
+                </span>
                 <FiSend className="group-hover:translate-x-1 transition-transform" />
               </button>
             </form>
